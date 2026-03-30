@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oscar Mario Vargas Aponte – CV Digital</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0d1b2a;
+      --gold: #c9a84c;
+      --gold-light: #e8c97a;
+      --cream: #f5f0e8;
+      --white: #ffffff;
+      --gray: #8a9bb0;
+      --card-bg: #132236;
+      --section-dark: #0a1520;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 3rem;
+      background: rgba(13,27,42,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; color: var(--gold); letter-spacing: .04em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: .85rem; font-weight: 500; color: var(--gray);
+      text-decoration: none; letter-spacing: .08em; text-transform: uppercase;
+      transition: color .25s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    #inicio {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 7rem 3rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 80% 50%, rgba(201,168,76,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 80% at 10% 80%, rgba(13,50,90,0.6) 0%, transparent 60%);
+    }
+    .hero-grid-lines {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 700px; }
+    .hero-tag {
+      display: inline-block;
+      font-size: .75rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--gold); border: 1px solid rgba(201,168,76,0.4);
+      padding: .35rem 1rem; border-radius: 2rem; margin-bottom: 1.5rem;
+      animation: fadeUp .7s ease both;
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 900; line-height: 1.1;
+      animation: fadeUp .7s .15s ease both;
+    }
+    h1 span { color: var(--gold); display: block; }
+    .hero-role {
+      margin-top: 1rem; font-size: 1.1rem; color: var(--gray); font-weight: 300;
+      letter-spacing: .05em; animation: fadeUp .7s .25s ease both;
+    }
+    .hero-desc {
+      margin-top: 1.8rem; font-size: 1rem; line-height: 1.75; color: #c0ccda; max-width: 560px;
+      animation: fadeUp .7s .35s ease both;
+    }
+    .hero-cta {
+      margin-top: 2.5rem; display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeUp .7s .45s ease both;
+    }
+    .btn-gold {
+      padding: .85rem 2rem; background: var(--gold); color: var(--navy);
+      font-weight: 700; font-size: .9rem; letter-spacing: .06em; text-transform: uppercase;
+      border: none; cursor: pointer; text-decoration: none;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+      transition: background .25s, transform .2s;
+      display: inline-block;
+    }
+    .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn-outline {
+      padding: .85rem 2rem; background: transparent; color: var(--gold);
+      font-weight: 600; font-size: .9rem; letter-spacing: .06em; text-transform: uppercase;
+      border: 1px solid rgba(201,168,76,0.5); cursor: pointer; text-decoration: none;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+      transition: border-color .25s, color .25s, transform .2s;
+      display: inline-block;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold-light); transform: translateY(-2px); }
+
+    .hero-numbers {
+      position: absolute; right: 3rem; bottom: 4rem; z-index: 1;
+      display: flex; gap: 3rem;
+      animation: fadeUp .7s .55s ease both;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 700;
+      color: var(--gold); display: block;
+    }
+    .stat-label { font-size: .75rem; color: var(--gray); letter-spacing: .1em; text-transform: uppercase; }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 3rem; }
+    .section-label {
+      font-size: .75rem; font-weight: 600; color: var(--gold);
+      letter-spacing: .25em; text-transform: uppercase; margin-bottom: .75rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700; margin-bottom: 3rem;
+    }
+    .section-title em { color: var(--gold); font-style: normal; }
+    .section-divider {
+      width: 60px; height: 3px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      margin-bottom: 3rem;
+    }
+
+    /* ── FORMACIÓN ── */
+    #formacion { background: var(--section-dark); }
+    .edu-card {
+      display: grid; grid-template-columns: auto 1fr; gap: 1.5rem;
+      padding: 2rem; border: 1px solid rgba(201,168,76,0.15); border-radius: .5rem;
+      background: var(--card-bg);
+      position: relative; overflow: hidden;
+      transition: border-color .3s, transform .3s;
+      margin-bottom: 1.5rem;
+    }
+    .edu-card::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+      background: linear-gradient(180deg, var(--gold), transparent);
+    }
+    .edu-card:hover { border-color: rgba(201,168,76,0.4); transform: translateX(6px); }
+    .edu-year {
+      font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--gold);
+      font-weight: 700; white-space: nowrap; padding-top: .25rem;
+    }
+    .edu-title { font-size: 1.15rem; font-weight: 600; margin-bottom: .4rem; }
+    .edu-inst { color: var(--gold); font-size: .9rem; font-weight: 500; margin-bottom: .5rem; }
+    .edu-detail { color: var(--gray); font-size: .9rem; line-height: 1.6; }
+    .badge {
+      display: inline-block; padding: .2rem .75rem; background: rgba(201,168,76,0.12);
+      border: 1px solid rgba(201,168,76,0.3); border-radius: 2rem;
+      font-size: .75rem; color: var(--gold); margin-top: .6rem; margin-right: .4rem;
+    }
+
+    /* ── CONOCIMIENTOS ── */
+    #conocimientos { background: var(--navy); }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 1.5rem; }
+    .skill-card {
+      padding: 1.8rem; border: 1px solid rgba(201,168,76,0.12); border-radius: .5rem;
+      background: var(--card-bg); transition: border-color .3s, transform .3s;
+    }
+    .skill-card:hover { border-color: rgba(201,168,76,0.35); transform: translateY(-4px); }
+    .skill-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .skill-cat { font-size: .75rem; color: var(--gold); letter-spacing: .15em; text-transform: uppercase; margin-bottom: .5rem; }
+    .skill-list { list-style: none; }
+    .skill-list li {
+      font-size: .9rem; color: #c0ccda; padding: .45rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      display: flex; align-items: center; gap: .6rem;
+    }
+    .skill-list li::before { content: '▸'; color: var(--gold); font-size: .7rem; flex-shrink: 0; }
+    .skill-list li:last-child { border-bottom: none; }
+
+    /* ── EXPERIENCIA / PROYECTOS ── */
+    #experiencia { background: var(--section-dark); }
+    .exp-timeline { position: relative; padding-left: 2rem; }
+    .exp-timeline::before {
+      content: ''; position: absolute; left: 0; top: .5rem; bottom: .5rem; width: 1px;
+      background: linear-gradient(180deg, var(--gold), rgba(201,168,76,0.1));
+    }
+    .exp-item {
+      position: relative; padding-left: 2rem; padding-bottom: 3rem;
+    }
+    .exp-item::before {
+      content: ''; position: absolute; left: -2.4rem; top: .5rem;
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--gold); box-shadow: 0 0 12px rgba(201,168,76,0.5);
+    }
+    .exp-date { font-size: .8rem; color: var(--gold); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; margin-bottom: .5rem; }
+    .exp-title { font-size: 1.2rem; font-weight: 600; margin-bottom: .3rem; }
+    .exp-company { color: var(--gold); font-size: .95rem; margin-bottom: .8rem; }
+    .exp-desc { color: #c0ccda; font-size: .9rem; line-height: 1.7; }
+    .exp-tags { margin-top: .8rem; }
+
+    /* ── CURSOS ── */
+    #cursos { background: var(--navy); }
+    .courses-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px,1fr)); gap: 1.2rem; }
+    .course-card {
+      padding: 1.5rem; border: 1px solid rgba(201,168,76,0.12); border-radius: .5rem;
+      background: var(--card-bg); transition: border-color .3s;
+    }
+    .course-card:hover { border-color: rgba(201,168,76,0.35); }
+    .course-year { font-size: .75rem; color: var(--gold); letter-spacing: .1em; text-transform: uppercase; margin-bottom: .5rem; }
+    .course-name { font-size: .95rem; font-weight: 500; line-height: 1.5; color: #e0e8f0; }
+
+    /* ── CONTACTO ── */
+    #contacto { background: var(--section-dark); }
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 1.5rem; max-width: 700px; }
+    .contact-item {
+      display: flex; align-items: flex-start; gap: 1rem;
+      padding: 1.5rem; border: 1px solid rgba(201,168,76,0.12); border-radius: .5rem;
+      background: var(--card-bg); transition: border-color .3s;
+    }
+    .contact-item:hover { border-color: rgba(201,168,76,0.35); }
+    .contact-icon { font-size: 1.5rem; flex-shrink: 0; }
+    .contact-label { font-size: .75rem; color: var(--gray); text-transform: uppercase; letter-spacing: .1em; margin-bottom: .3rem; }
+    .contact-value { font-size: .95rem; color: var(--white); word-break: break-all; }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 2rem 3rem; text-align: center;
+      border-top: 1px solid rgba(201,168,76,0.12);
+      color: var(--gray); font-size: .8rem; letter-spacing: .05em;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 680px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      section { padding: 4rem 1.5rem; }
+      #inicio { padding: 6rem 1.5rem 3rem; }
+      .hero-numbers { position: static; margin-top: 2.5rem; }
+      .edu-card { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">OV</div>
+  <ul class="nav-links">
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#formacion">Formación</a></li>
+    <li><a href="#conocimientos">Conocimientos</a></li>
+    <li><a href="#experiencia">Experiencia</a></li>
+    <li><a href="#cursos">Cursos</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO / INICIO -->
+<section id="inicio">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Ingeniería Comercial · UCB Santa Cruz</div>
+    <h1>Oscar Mario<span>Vargas Aponte</span></h1>
+    <p class="hero-role">Estudiante Universitario &amp; Profesional en Formación</p>
+    <p class="hero-desc">
+      Estudiante de 7mo semestre de Ingeniería Comercial en la Universidad Católica Boliviana San Pablo,
+      con rendimiento académico sobresaliente y experiencia práctica en el área de finanzas.
+      Apasionado por el análisis de datos, la toma de decisiones estratégicas y el desarrollo
+      profesional continuo. Busco aportar valor a organizaciones a través del pensamiento crítico,
+      la disciplina y el uso eficiente de herramientas digitales y financieras.
+    </p>
+    <div class="hero-cta">
+      <a href="#experiencia" class="btn-gold">Ver Experiencia</a>
+      <a href="#contacto" class="btn-outline">Contacto</a>
+    </div>
+  </div>
+  <div class="hero-numbers">
+    <div class="stat">
+      <span class="stat-num">7°</span>
+      <span class="stat-label">Semestre</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">301</span>
+      <span class="stat-label">Horas de práctica</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">2022</span>
+      <span class="stat-label">Bachiller</span>
+    </div>
+  </div>
+</section>
+
+<!-- FORMACIÓN ACADÉMICA -->
+<section id="formacion">
+  <div class="section-label">02 / Educación</div>
+  <h2 class="section-title">Formación <em>Académica</em></h2>
+  <div class="section-divider"></div>
+
+  <div class="edu-card reveal">
+    <div class="edu-year">2023–<br/>Presente</div>
+    <div>
+      <div class="edu-title">Ingeniería Comercial</div>
+      <div class="edu-inst">Universidad Católica Boliviana San Pablo (UCB) · Santa Cruz</div>
+      <div class="edu-detail">
+        Actualmente cursando el <strong>7mo semestre</strong>, con rendimiento académico sobresaliente.
+        La carrera integra áreas de administración, finanzas, economía y tecnología empresarial.
+      </div>
+      <div>
+        <span class="badge">Finanzas</span>
+        <span class="badge">Administración</span>
+        <span class="badge">Tecnología y SI</span>
+        <span class="badge">Rendimiento Sobresaliente</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="edu-card reveal">
+    <div class="edu-year">2022</div>
+    <div>
+      <div class="edu-title">Bachiller en Humanidades</div>
+      <div class="edu-inst">Colegio La Salle (Nivel Básico y Medio) · Santa Cruz de la Sierra</div>
+      <div class="edu-detail">
+        Formación integral en ciencias humanas, sociales y exactas. Egresado en 2022.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONOCIMIENTOS TÉCNICOS -->
+<section id="conocimientos">
+  <div class="section-label">03 / Skills</div>
+  <h2 class="section-title">Conocimientos <em>Técnicos</em></h2>
+  <div class="section-divider"></div>
+  <div class="skills-grid">
+
+    <div class="skill-card reveal">
+      <div class="skill-icon">💼</div>
+      <div class="skill-cat">Software de Oficina</div>
+      <ul class="skill-list">
+        <li>Microsoft Excel</li>
+        <li>Microsoft Word</li>
+        <li>Microsoft PowerPoint</li>
+        <li>Microsoft Access</li>
+      </ul>
+    </div>
+
+    <div class="skill-card reveal">
+      <div class="skill-icon">🌐</div>
+      <div class="skill-cat">Digital &amp; Web</div>
+      <ul class="skill-list">
+        <li>Herramientas de Internet</li>
+        <li>Plataformas digitales educativas</li>
+        <li>Website builders (Google Sites, Wix)</li>
+        <li>Computación e informática aplicada</li>
+      </ul>
+    </div>
+
+    <div class="skill-card reveal">
+      <div class="skill-icon">🗣️</div>
+      <div class="skill-cat">Idiomas &amp; Comunicación</div>
+      <ul class="skill-list">
+        <li>Español (Nativo)</li>
+        <li>Inglés Intermedio (UCB)</li>
+        <li>Oratoria básica</li>
+        <li>Storytelling &amp; Debate</li>
+      </ul>
+    </div>
+
+    <div class="skill-card reveal">
+      <div class="skill-icon">📊</div>
+      <div class="skill-cat">Habilidades Profesionales</div>
+      <ul class="skill-list">
+        <li>Análisis de datos para toma de decisiones</li>
+        <li>Funciones administrativas y financieras</li>
+        <li>Gestión de información estructurada</li>
+        <li>Aprendizaje autónomo continuo</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROYECTOS / EXPERIENCIA -->
+<section id="experiencia">
+  <div class="section-label">04 / Trayectoria</div>
+  <h2 class="section-title">Proyectos y <em>Experiencia</em></h2>
+  <div class="section-divider"></div>
+  <div class="exp-timeline">
+
+    <div class="exp-item reveal">
+      <div class="exp-date">Dic. 2024 – Feb. 2025 · 301 horas</div>
+      <div class="exp-title">Pasantía en Finanzas</div>
+      <div class="exp-company">TOTAL QUALITY &amp; LOGISTICS S.R.L. · Santa Cruz</div>
+      <div class="exp-desc">
+        Desempeño de funciones administrativas en el área de finanzas, demostrando capacidad,
+        disciplina, interés y responsabilidad durante toda la permanencia (lunes a sábado).
+        Aplicación práctica de conocimientos académicos en un entorno corporativo real.
+      </div>
+      <div class="exp-tags">
+        <span class="badge">Finanzas</span>
+        <span class="badge">Administración</span>
+        <span class="badge">Logística</span>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-date">2024 · UCB</div>
+      <div class="exp-title">Participante – Start Up UCB Forum &amp; Innovación 2024</div>
+      <div class="exp-company">Universidad Católica Boliviana San Pablo · Santa Cruz</div>
+      <div class="exp-desc">
+        Participación activa en el foro de emprendimiento e innovación de la UCB,
+        enfocado en el desarrollo de ideas de negocio, presentación de proyectos
+        y networking con emprendedores y profesionales del ecosistema.
+      </div>
+      <div class="exp-tags">
+        <span class="badge">Emprendimiento</span>
+        <span class="badge">Innovación</span>
+        <span class="badge">Networking</span>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-date">2024 · UCB</div>
+      <div class="exp-title">Participante – Viví la Experiencia UCB 2024</div>
+      <div class="exp-company">Universidad Católica Boliviana San Pablo · Santa Cruz</div>
+      <div class="exp-desc">
+        Colaboración en la feria institucional de la UCB, representando a la carrera
+        de Ingeniería Comercial y contribuyendo a la difusión de la oferta académica
+        y las actividades universitarias.
+      </div>
+      <div class="exp-tags">
+        <span class="badge">Representación Académica</span>
+        <span class="badge">Feria Institucional</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CURSOS Y ACTIVIDADES -->
+<section id="cursos">
+  <div class="section-label">05 / Formación Continua</div>
+  <h2 class="section-title">Cursos y <em>Actividades</em></h2>
+  <div class="section-divider"></div>
+  <div class="courses-grid">
+
+    <div class="course-card reveal">
+      <div class="course-year">UCB · Agosto 2023</div>
+      <div class="course-name">Conferencia: «Evaluación Financiera y Estrategias Bancarias con base en el Ranking CAMEL»</div>
+    </div>
+    <div class="course-card reveal">
+      <div class="course-year">UCB · Agosto 2024</div>
+      <div class="course-name">Seminario: «Cómo utilizar Storytelling y Debate para triunfar en el mundo empresarial»</div>
+    </div>
+    <div class="course-card reveal">
+      <div class="course-year">UCB · Agosto 2024</div>
+      <div class="course-name">Conferencia: «Expansión de la marca personal y corporativa»</div>
+    </div>
+    <div class="course-card reveal">
+      <div class="course-year">UCB · Agosto 2024</div>
+      <div class="course-name">Conferencia: «Salud organizacional»</div>
+    </div>
+    <div class="course-card reveal">
+      <div class="course-year">UCB · Septiembre 2025</div>
+      <div class="course-name">Conferencia: «Cómo entender correctamente el Sistema de Precios» — Expositor: Carlos Hugo Barbery</div>
+    </div>
+    <div class="course-card reveal">
+      <div class="course-year">UCB · Octubre 2025</div>
+      <div class="course-name">Conferencia: «Tendencias en los Negocios y el Marketing: El futuro es hoy» — Expositor: Jaime Saavedra Velarde</div>
+    </div>
+    <div class="course-card reveal">
+      <div class="course-year">Escuela de Coaching y Liderazgo Sal y Luz</div>
+      <div class="course-name">Taller de Oratoria Básica</div>
+    </div>
+    <div class="course-card reveal">
+      <div class="course-year">UCB</div>
+      <div class="course-name">Capacitación práctica en herramientas digitales — Operador en Computadoras</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="section-label">06 / Contacto</div>
+  <h2 class="section-title">Información de <em>Contacto</em></h2>
+  <div class="section-divider"></div>
+  <div class="contact-grid">
+
+    <div class="contact-item reveal">
+      <div class="contact-icon">✉️</div>
+      <div>
+        <div class="contact-label">Correo electrónico</div>
+        <div class="contact-value">Oscar.vargas.ap@gmail.com</div>
+      </div>
+    </div>
+
+    <div class="contact-item reveal">
+      <div class="contact-icon">📱</div>
+      <div>
+        <div class="contact-label">Celular</div>
+        <div class="contact-value">+591 60023811</div>
+      </div>
+    </div>
+
+    <div class="contact-item reveal">
+      <div class="contact-icon">📍</div>
+      <div>
+        <div class="contact-label">Ciudad / País</div>
+        <div class="contact-value">Santa Cruz de la Sierra, Bolivia</div>
+      </div>
+    </div>
+
+    <div class="contact-item reveal">
+      <div class="contact-icon">🎓</div>
+      <div>
+        <div class="contact-label">Universidad</div>
+        <div class="contact-value">UCB San Pablo · Ing. Comercial</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Oscar Mario Vargas Aponte · Currículum Vitae Digital · UCB Santa Cruz</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Active nav link
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--gold)' : '';
+    });
+  });
+</script>
+</body>
+</html>
